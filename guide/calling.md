@@ -37,7 +37,7 @@ For anything more custom than these per-number settings cover, build it visually
 
 ## Power Dialer
 
-For outbound campaign calling with a human agent, use the [Power Dialer](power-dialer.md) — contact lists, call scripts, a live dialer screen, voicemail drop, and call dispositions.
+For outbound campaign calling with a human agent, use the [Power Dialer](power-dialer.md) — contact lists, parallel dialing (multiple lines per call attempt), call scripts, a live dialer screen, voicemail drop, and call dispositions.
 
 ---
 
