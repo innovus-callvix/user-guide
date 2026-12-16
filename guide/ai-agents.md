@@ -2,6 +2,8 @@
 
 An AI Agent is an automated voice assistant that answers calls, talks to customers, and responds based on your knowledge base — without needing a human agent on the line.
 
+Find AI Agents under **AI Studio → AI agents** in the left sidebar.
+
 ![AI Agents list](screenshots/agent-list.webp)
 *Your AI agents are shown as cards — click one to configure it*
 
@@ -9,103 +11,79 @@ An AI Agent is an automated voice assistant that answers calls, talks to custome
 
 ## Creating an agent
 
-Click **New Agent** on the AI Agents page.
+Click **Create Agent** on the AI Agents page. You'll be asked what kind of agent to build:
 
-![Create agent dialog](screenshots/ai-agents-create.png)
+![Choose agent type](screenshots/ai-agents-wizard-picker.png)
 
-Fill in:
-- **Agent Name** — an internal label for your team (e.g. "Support Bot")
-- **Domain** — the area the agent specialises in (Customer Support, Sales, Technical Support, General Inquiry)
-- **Description** — a short note about what this agent is for
+| Option | What it's for |
+|--------|--------------|
+| **AI Receptionist** | A ready-to-go front desk agent — answers inbound calls, takes messages, and routes callers. Simplest setup, fewer settings to configure. |
+| **Custom** | A fully configurable agent for inbound or outbound calls, with full control over its instructions. |
+| **Templates** (Support, Sales, Scheduling, etc.) | Pre-filled starting points for common use cases — pick one and adjust from there. |
 
-Click **Create** to open the full configuration page.
+Each option shows its monthly price before you pick it.
+
+Picking a template or Custom opens a 4-step setup:
+
+1. **Profile** — Name, Description, Call Direction (Inbound or Outbound — not shown for AI Receptionist, which only handles inbound calls), Language, Voice (preview any voice before choosing), Conversation Guidelines (the agent's instructions), and Greeting Message.
+2. **Skills** — attach the tasks this agent can perform on calls (see [Skills](#skills) below).
+3. **Knowledge** — add documents, a website URL, or a written entry, or pick an existing knowledge base, so the agent can answer questions accurately.
+4. **Review** — confirms what happens when you publish (see [Publishing an agent](#publishing-an-agent)), then click **Create Agent**.
 
 ---
 
 ## Configuring your agent
 
-The agent configuration page has several tabs on the left sidebar. Work through them top to bottom.
+Click an agent card to open it. The agent page has several tabs across the top.
 
-![Agent configuration sidebar](screenshots/ai-agents-config-sidebar.png)
+![Agent configuration tabs](screenshots/ai-agents-config-sidebar.png)
 
----
+### Configuration
 
-### Overview
-
-Set the agent's core identity and voice.
-
-![Overview tab](screenshots/ai-agents-overview.png)
+Your agent's core setup — edit any of these any time and click **Save**:
 
 | Field | What to fill in |
 |-------|----------------|
-| **Agent Name** | The name the AI calls itself in conversations |
-| **Greeting** | The first sentence the AI speaks when someone calls |
-| **Voice** | Choose from the available voices (different accents and styles) |
-| **Language** | The language the AI speaks and understands |
+| **Agent Name** | The name your team sees in lists |
+| **Description** | A short note about what this agent is for |
+| **Language** | The language the agent speaks and understands |
+| **Voice** | Choose from the available voices, with instant preview |
+| **Knowledge** | The knowledge base this agent searches to answer questions |
+| **Greeting Message** | The first thing the agent says when a call connects |
+| **Conversation Guidelines** | Your instructions to the AI — what to ask, how to respond, what to avoid. Use `{{variable}}` to insert dynamic values. |
 
----
-
-### Brain
-
-The Brain tab controls how the AI thinks and responds.
-
-![Brain tab — System Prompt](screenshots/ai-agents-brain.png)
-
-**System Prompt** — the most important setting. This is your instructions to the AI:
-- What topics it can and can't discuss
-- What tone to use (friendly, professional, formal)
-- How to handle questions it doesn't know the answer to
-- Whether to offer to transfer to a human
-
-**Example system prompt:**
+**Example conversation guidelines:**
 ```
-You are a friendly support agent for Acme Corp. 
+You are a friendly support agent for Acme Corp.
 Answer questions about our products and pricing.
 If asked about billing, transfer to a human agent.
 Always be polite and concise.
 ```
 
-**Capabilities** — toggle on/off what the agent is allowed to do (e.g. look up contacts, send SMS follow-ups).
+### Skills
 
-**Guardrails** — set boundaries: topics the agent must refuse, languages it should fall back to English for, etc.
+Attach the specific tasks your agent can perform during a call:
 
----
+| Skill | What it does |
+|-------|--------------|
+| **Take a Message** | Jots down who called and why |
+| **Collect Details** | Pulls out specific details you need from the call |
+| **Transfer to a Human** | Sends the caller to a specific agent or phone number |
+| **Book Appointments** | Checks availability and locks in a time on the call |
+| **Answer Questions** | Choose what the agent does when it doesn't know the answer |
 
-### Knowledge
+Custom agents can also define their own custom actions beyond this list.
 
-Connect your agent to a knowledge base so it can answer questions about your business.
+### Connected Number
 
-![Knowledge tab](screenshots/ai-agents-knowledge.png)
+Shows which phone number(s) currently route calls to this agent. If none are connected yet, click **Connect to number** to jump to [assigning a number](#assigning-an-agent-to-a-phone-number).
 
-1. Click **Add Knowledge Base**.
-2. Select an existing knowledge base or create a new one.
-3. The agent will search it on every turn to ground its answers in your content.
+### Calls, Test Calls, Versions, Analytics
 
-> See [Knowledge Base](knowledge-base.md) to learn how to build and manage one.
-
----
-
-### Handoffs
-
-Define what happens when the AI can't help and needs to transfer to a human.
-
-![Handoffs tab](screenshots/ai-agents-handoffs.png)
-
-- Set the trigger condition (e.g. "customer is upset", "billing question").
-- Choose which team or agent receives the transfer.
-- Write what the AI says before handing off.
-
----
-
-### Policies
-
-Set conversation-level rules.
-
-![Policies tab](screenshots/ai-agents-policies.png)
-
-- **Max conversation length** — end the call after N minutes if still unresolved.
-- **Silence timeout** — how long to wait if the caller says nothing.
-- **Repeat limit** — how many times to re-prompt before ending.
+- **Calls** — every real call this agent has handled.
+- **Test Calls** — calls made using Test Agent (below).
+- **Versions** — history of saved/published versions, with the ability to restore an earlier one.
+- **Analytics** — usage and performance metrics for this agent.
 
 ---
 
@@ -113,7 +91,7 @@ Set conversation-level rules.
 
 Before going live, test the agent in your browser — no phone call needed.
 
-1. Open the agent and click **Test Agent**.
+1. Open the agent's **Configuration** tab and click **Test Agent**.
 2. Allow microphone access when prompted.
 3. Speak naturally — the agent responds through your speakers in real time.
 4. Click **End Session** when done.
@@ -124,21 +102,23 @@ Before going live, test the agent in your browser — no phone call needed.
 
 ## Publishing an agent
 
-An agent must be **published** before it can handle real calls.
+An agent must be **published** before it can handle real calls. Publishing starts a monthly subscription for that agent:
 
-1. Once you're happy with the configuration, click **Publish** (top-right).
-2. The agent status changes from **Draft** to **Published**.
+- Billing is **per agent**, charged monthly, and renews automatically.
+- You can save and publish unlimited new versions at no extra cost.
+- **Unpublish** anytime to pause the agent — you can re-publish within the same billing period without being charged again.
 
-To take it offline, click **Unpublish**.
+To publish, open the agent and click **Publish** (confirm on the dialog that appears). If you've made changes since the last publish, the button reads **Publish Changes** instead. To take an agent offline, click **Unpublish**.
+
+If a subscription payment fails, the agent shows as **Suspended** — click **Renew** to reactivate it.
 
 ---
 
 ## Assigning an agent to a phone number
 
-1. Go to **Numbers → [your number] → AI Agent tab**.
-2. Select your published agent from the dropdown.
-3. Toggle the AI Agent on.
+1. Go to **Numbers → [your number]** and scroll to the **AI Voice Agent** section.
+2. Select your published agent from the **Assigned Agent** dropdown (or "No agent assigned" to turn it off).
 
-From now on, inbound calls to that number are handled by the AI.
+From now on, inbound calls to that number are handled by the AI — this overrides any other call routing you've set up for that number.
 
 ![Assign AI agent to number](screenshots/numbers-ai-agent.png)

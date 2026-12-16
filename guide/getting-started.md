@@ -4,7 +4,7 @@ Welcome to Callvix — your all-in-one business phone platform for calls, SMS, a
 
 ---
 
-## Step 1 — Create your account
+## Step 1 — Create your account :id=step-1
 
 Go to the Callvix app and click **Sign Up**.
 
@@ -19,7 +19,7 @@ Already have an account? Click **Sign In** instead.
 
 ---
 
-## Step 2 — Create a workspace
+## Step 2 — Create a workspace :id=step-2
 
 A workspace is your team's home in Callvix. Everything — phone numbers, contacts, conversations, agents — lives inside it.
 
@@ -34,7 +34,7 @@ A workspace is your team's home in Callvix. Everything — phone numbers, contac
 
 ---
 
-## Step 3 — Choose a plan
+## Step 3 — Choose a plan :id=step-3
 
 Before inviting your team or buying phone numbers, subscribe to a plan.
 
@@ -47,7 +47,7 @@ Before inviting your team or buying phone numbers, subscribe to a plan.
 
 ---
 
-## Step 4 — Add a phone number
+## Step 4 — Add a phone number :id=step-4
 
 1. Click **Numbers** in the left sidebar.
 2. Click **Get a Number**.
@@ -61,7 +61,7 @@ Your new number appears in the **Numbers** list immediately.
 
 ---
 
-## Step 5 — Invite your team
+## Step 5 — Invite your team :id=step-5
 
 1. Go to **Settings → Members**.
 2. Click **Invite Member**.
@@ -73,7 +73,7 @@ Your new number appears in the **Numbers** list immediately.
 
 ---
 
-## Step 6 — Make your first call
+## Step 6 — Make your first call :id=step-6
 
 Click the **dialer icon** in the bottom-left corner of the app to open the floating dialer.
 

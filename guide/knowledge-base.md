@@ -1,67 +1,58 @@
 # Knowledge Base
 
-A Knowledge Base is a collection of documents your AI agent reads to answer questions. Instead of guessing, the AI searches your knowledge base on every turn and gives answers grounded in your actual content.
+A Knowledge Base is a source of content your AI agent reads to answer questions. Instead of guessing, the AI searches your knowledge base and gives answers grounded in your actual content.
+
+Find it under **AI Studio → Knowledge** in the left sidebar.
 
 ![Knowledge base list](screenshots/kb-list.png)
-*Each knowledge base shows how many documents it contains and its current status*
+*Each knowledge base shows when it was created and how many chunks of content it contains*
 
 ---
 
 ## Creating a knowledge base
 
-1. Go to **More → Knowledge Base**.
-2. Click **New Knowledge Base**.
-3. Give it a name (e.g. "Product FAQ", "Company Policies").
-4. Click **Create**.
+Switch to the **Add Knowledge** tab and choose a source type:
 
-![Create knowledge base](screenshots/kb-create.png)
+![Add knowledge source types](screenshots/kb-add-source-types.png)
 
----
-
-## Adding content
-
-Once the knowledge base is created, add content to it. You can add as many documents or URLs as you like.
-
-### Upload a file
-
-![Upload document](screenshots/kb-upload-file.png)
-
-1. Open the knowledge base and click **Upload Document**.
-2. Select a file from your computer.
-
-Supported formats: **PDF**, **DOCX**, **TXT**
-
-After uploading, the status shows **Processing** while Callvix reads and indexes the content. It changes to **Ready** when done — this usually takes under a minute.
-
----
-
-### Add a website URL
-
-If your content is already on your website, you can point the knowledge base to it directly.
-
-![Add URL](screenshots/kb-add-url.png)
-
-1. Click **Add URL**.
-2. Paste the full URL of the page (e.g. `https://yourcompany.com/faq`).
-3. Click **Add**.
-
-Callvix visits the page, extracts the text, and indexes it automatically.
-
----
-
-## Document statuses
-
-| Status | What it means |
+| Source | What it does |
 |--------|--------------|
-| **Processing** | Being read and indexed — wait a moment |
-| **Ready** | Indexed and available to the AI agent |
-| **Failed** | Could not be processed — try uploading again |
+| **Website URL** | Scrapes a web page and indexes its content |
+| **Documents (PDF)** | Extracts answers directly from a PDF |
+| **Table (CSV)** | Queries tabular data from a CSV file |
+| **Questions & Answers (CSV)** | Imports ready-made Q&A pairs from a CSV file |
+
+> Notion, Google Drive, SharePoint, and Confluence connectors are coming soon.
+
+Click a source type, give it a **Name** and optional **Description**, then provide the URL or upload the file:
+
+![Add knowledge source](screenshots/kb-add-url.png)
+
+Click **Add Knowledge base** to create it. Each source you add this way creates its own knowledge base — a knowledge base and its source are a single unit, so if you want to combine several sources, create a new agent-facing knowledge base per source and attach the ones you need to your agent.
 
 ---
 
-## Deleting a document
+## Checking on a document
 
-Click the **⋯** menu next to any document and select **Delete**. The AI agent will no longer use that content.
+Click a knowledge base card in **My Knowledge** to open its details panel:
+
+![Knowledge base details](screenshots/kb-detail-panel.png)
+
+- **Document Info** — source type, last updated, file size.
+- **Vectorisation status** — whether the content is **Processing…**, **Indexed** (ready for the AI to use), or **Failed**.
+- **Usage Stats** — how many times this content has been retrieved during real conversations, and when it was last used.
+- **Tags** — add your own tags to help organize your knowledge bases.
+
+If content looks outdated or wasn't indexed correctly, click **Re-index Document** to reprocess it.
+
+---
+
+## Managing a knowledge base
+
+Open the **⋯** menu on a knowledge base card to:
+
+- **Edit** — rename it or update its description.
+- **Delete** — permanently remove it and its content. This can't be undone, and any agent using it will no longer have that content to search.
 
 ---
 
@@ -69,19 +60,16 @@ Click the **⋯** menu next to any document and select **Delete**. The AI agent 
 
 A knowledge base has no effect until it's attached to an AI agent.
 
-1. Go to **AI Agents → [your agent] → Knowledge tab**.
-2. Click **Add Knowledge Base** and select your knowledge base.
-3. Save.
+1. Open the agent's **Configuration** tab.
+2. Under **Knowledge**, select your knowledge base from the dropdown.
+3. Click **Save**.
 
-The agent will now search the knowledge base on every call turn.
-
-![Attach to agent](screenshots/kb-attach-agent.png)
+The agent will now search that knowledge base when answering caller questions.
 
 ---
 
 ## Tips for good knowledge bases
 
-- **Keep documents focused** — one topic per document is easier for the AI to search.
-- **Use clear headings** — the AI uses headings to understand what each section is about.
-- **Keep it up to date** — delete outdated documents and re-upload updated versions.
-- **Test after changes** — use [Test Agent](ai-agents.md#testing-your-agent) after updating the knowledge base to verify the AI answers correctly.
+- **Keep each source focused** — an agent can only attach one knowledge base at a time, so combine related content into a single source rather than spreading it across many.
+- **Keep it up to date** — delete outdated knowledge bases and add fresh ones rather than letting stale content linger.
+- **Test after changes** — use [Test Agent](ai-agents.md#testing-your-agent) after updating a knowledge base to verify the AI answers correctly.
